@@ -1,0 +1,25 @@
+{
+  "query": "\n-- Verificar dados existentes\nSELECT COUNT(*) as total_produtores FROM produtores;\nSELECT COUNT(*) as total_propriedades FROM propriedades_rurais;\nSELECT COUNT(*) as total_alertas FROM alertas_inconsistencia;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user fUFFm3uUKThKnjJ.e91cc362ac89 --database oKw4B5zLJDhkSTRGQZEno3 --execute \n-- Verificar dados existentes\nSELECT COUNT(*) as total_produtores FROM produtores;\nSELECT COUNT(*) as total_propriedades FROM propriedades_rurais;\nSELECT COUNT(*) as total_alertas FROM alertas_inconsistencia;\n",
+  "rows": [
+    {
+      "total_produtores": "3"
+    },
+    {
+      "total_produtores": "total_propriedades"
+    },
+    {
+      "total_produtores": "4"
+    },
+    {
+      "total_produtores": "total_alertas"
+    },
+    {
+      "total_produtores": "0"
+    }
+  ],
+  "messages": [],
+  "stdout": "total_produtores\n3\ntotal_propriedades\n4\ntotal_alertas\n0\n",
+  "stderr": "",
+  "execution_time_ms": 69
+}

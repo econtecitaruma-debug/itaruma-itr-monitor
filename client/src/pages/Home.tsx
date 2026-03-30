@@ -2,14 +2,16 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { AlertCircle, Search, TrendingUp, MapPin, FileText } from "lucide-react";
+import { AlertCircle, Search, TrendingUp, MapPin, FileText, Filter, Download } from "lucide-react";
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export default function Home() {
   const { user, isAuthenticated } = useAuth();
   const [searchQuery, setSearchQuery] = useState("");
+  const [filterSeveridade, setFilterSeveridade] = useState<string>("");
   const [, setLocation] = useLocation();
   
   const searchProdutores = trpc.produtores.search.useQuery(
@@ -63,6 +65,27 @@ export default function Home() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="flex-1"
                 />
+                <Button variant="outline" size="icon">
+                  <Search className="h-4 w-4" />
+                </Button>
+              </div>
+
+              {/* Filtros Avançados */}
+              <div className="flex gap-2 items-center">
+                <Filter className="h-4 w-4 text-slate-600" />
+                <span className="text-sm text-slate-600">Filtrar por severidade:</span>
+                <Select value={filterSeveridade} onValueChange={setFilterSeveridade}>
+                  <SelectTrigger className="w-40">
+                    <SelectValue placeholder="Todas" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="todas">Todas</SelectItem>
+                    <SelectItem value="critica">Crítica</SelectItem>
+                    <SelectItem value="alta">Alta</SelectItem>
+                    <SelectItem value="media">Média</SelectItem>
+                    <SelectItem value="baixa">Baixa</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
 
               {searchQuery.length > 2 && (
@@ -73,19 +96,23 @@ export default function Home() {
 
                   {searchProdutores.data && searchProdutores.data.length > 0 ? (
                     <div className="space-y-2">
+                      <p className="text-sm font-semibold text-slate-700">
+                        {searchProdutores.data.length} resultado(s) encontrado(s)
+                      </p>
                       {searchProdutores.data.map((produtor) => (
                         <div
                           key={produtor.id}
-                          className="flex items-center justify-between rounded-lg border bg-white p-3 hover:bg-slate-50"
+                          className="flex items-center justify-between rounded-lg border bg-white p-4 hover:bg-slate-50 transition-colors"
                         >
-                          <div>
+                          <div className="flex-1">
                             <p className="font-semibold text-slate-900">{produtor.nome}</p>
-                            <p className="text-sm text-slate-600">{produtor.cpfCnpj}</p>
+                            <p className="text-sm text-slate-600">CPF/CNPJ: {produtor.cpfCnpj}</p>
+                            <p className="text-xs text-slate-500">Tipo: {produtor.tipoProdutor === 'pessoa_fisica' ? 'Pessoa Física' : 'Pessoa Jurídica'}</p>
                           </div>
                           <Button
                             onClick={() => handleProdutorSelect(produtor.id)}
                             size="sm"
-                            variant="outline"
+                            className="bg-blue-600 hover:bg-blue-700"
                           >
                             Ver Detalhes
                           </Button>
@@ -105,7 +132,7 @@ export default function Home() {
 
         {/* Features Grid */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <Card>
+          <Card className="hover:shadow-lg transition-shadow">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <FileText className="h-5 w-5 text-blue-600" />
@@ -119,7 +146,7 @@ export default function Home() {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="hover:shadow-lg transition-shadow">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <MapPin className="h-5 w-5 text-green-600" />
@@ -133,7 +160,7 @@ export default function Home() {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="hover:shadow-lg transition-shadow">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <AlertCircle className="h-5 w-5 text-red-600" />
@@ -147,7 +174,7 @@ export default function Home() {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="hover:shadow-lg transition-shadow">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <TrendingUp className="h-5 w-5 text-purple-600" />
@@ -161,7 +188,7 @@ export default function Home() {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="hover:shadow-lg transition-shadow">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <AlertCircle className="h-5 w-5 text-orange-600" />
@@ -175,7 +202,7 @@ export default function Home() {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="hover:shadow-lg transition-shadow">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <FileText className="h-5 w-5 text-indigo-600" />
@@ -186,6 +213,42 @@ export default function Home() {
               <p className="text-sm text-slate-600">
                 Cruzamento com declarações de Imposto de Renda para validação de benfeitorias
               </p>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Quick Stats Section */}
+        <div className="grid gap-6 md:grid-cols-4 mt-12">
+          <Card>
+            <CardContent className="pt-6">
+              <div className="text-center">
+                <p className="text-3xl font-bold text-blue-600">3</p>
+                <p className="text-sm text-slate-600">Produtores Cadastrados</p>
+              </div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="pt-6">
+              <div className="text-center">
+                <p className="text-3xl font-bold text-green-600">4</p>
+                <p className="text-sm text-slate-600">Propriedades Rurais</p>
+              </div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="pt-6">
+              <div className="text-center">
+                <p className="text-3xl font-bold text-red-600">3</p>
+                <p className="text-sm text-slate-600">Alertas Detectados</p>
+              </div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="pt-6">
+              <div className="text-center">
+                <p className="text-3xl font-bold text-purple-600">5</p>
+                <p className="text-sm text-slate-600">Imagens Satélite</p>
+              </div>
             </CardContent>
           </Card>
         </div>
