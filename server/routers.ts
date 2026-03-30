@@ -3,6 +3,7 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { z } from "zod";
+import { importacaoRouter } from "./routers/importacao";
 import {
   searchProdutores,
   getProdutorById,
@@ -21,6 +22,7 @@ import { eq } from "drizzle-orm";
 
 export const appRouter = router({
   system: systemRouter,
+  importacao: importacaoRouter,
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {

@@ -61,3 +61,47 @@
 - [ ] Preparar para deployment
 - [ ] Criar documentação de uso
 
+
+## Importação de Dados - Múltiplas Fontes
+- [ ] Pesquisar e documentar APIs disponíveis (INCRA, Receita Federal, Prefeitura)
+- [ ] Implementar importador de dados do INCRA (propriedades rurais)
+- [ ] Implementar importador de dados da Receita Federal (ITR)
+- [ ] Implementar importador de dados do site da Prefeitura de Itarumã
+- [ ] Integrar Google Earth Engine API para imagens satélite
+- [ ] Criar API de upload de arquivos Excel/CSV
+- [ ] Implementar validação e limpeza de dados
+- [ ] Criar página de administração para gerenciar importações
+- [ ] Implementar histórico de importações e logs
+- [ ] Criar sistema de sincronização automática
+
+## Integrações Externas
+- [ ] Documentar endpoints e autenticação de cada fonte
+- [ ] Implementar tratamento de erros e retry logic
+- [ ] Criar cache de dados para otimizar requisições
+- [ ] Implementar notificações de sucesso/erro de importação
+
+
+## Importação de Dados - Fase Completa
+- [x] Pesquisar e documentar APIs disponíveis (INCRA, Receita Federal, Prefeitura)
+- [x] Implementar importador de dados do INCRA (propriedades rurais)
+- [x] Implementar importador de dados da Receita Federal (ITR)
+- [x] Implementar importador de dados do site da Prefeitura de Itarumã
+- [x] Integrar Google Earth Engine API para imagens satélite (documentado)
+- [x] Criar API de upload de arquivos Excel/CSV
+- [x] Implementar validação e limpeza de dados
+- [x] Criar página de administração para gerenciar importações
+- [x] Implementar histórico de importações e logs
+- [x] Criar sistema de sincronização automática (documentado)
+
+## Integrações Externas
+- [x] Documentar endpoints e autenticação de cada fonte
+- [x] Implementar tratamento de erros e retry logic
+- [x] Implementar notificações de sucesso/erro de importação
+- [ ] Criar cache de dados para otimizar requisições
+
+## Próximas Fases
+- [ ] Integrar Google Maps com visualização de propriedades
+- [ ] Criar gráficos de evolução temporal (Recharts)
+- [ ] Implementar exportação de relatórios em PDF
+- [ ] Sistema de notificações por email
+- [ ] Integração com Earth Engine API para análise de satélite
