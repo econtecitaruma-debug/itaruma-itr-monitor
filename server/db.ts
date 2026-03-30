@@ -1,6 +1,6 @@
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertUser, users, produtores, propriedadesRurais, registrosItr, benfeitoriasDeclaradas, impostoRendaRural, imagensSatelite, alertasInconsistencia } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +89,95 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// Produtores
+export async function searchProdutores(searchTerm: string) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  const term = `%${searchTerm}%`;
+  return await db.select().from(produtores)
+    .where((col) => sql`${col.cpfCnpj} LIKE ${term} OR ${col.nome} LIKE ${term}`)
+    .limit(50);
+}
+
+export async function getProdutorById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db.select().from(produtores).where(eq(produtores.id, id)).limit(1);
+  return result[0];
+}
+
+// Propriedades Rurais
+export async function getPropriedadesByProdutor(produtorId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return await db.select().from(propriedadesRurais)
+    .where(eq(propriedadesRurais.produtorId, produtorId));
+}
+
+export async function getPropriedadeById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db.select().from(propriedadesRurais).where(eq(propriedadesRurais.id, id)).limit(1);
+  return result[0];
+}
+
+// Registros ITR
+export async function getHistoricoItr(propriedadeId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return await db.select().from(registrosItr)
+    .where(eq(registrosItr.propriedadeId, propriedadeId))
+    .orderBy((col) => sql`${col.ano} DESC`);
+}
+
+// Benfeitorias
+export async function getBenfeitoriasDeclaradas(propriedadeId: number, ano?: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return await db.select().from(benfeitoriasDeclaradas)
+    .where(eq(benfeitoriasDeclaradas.propriedadeId, propriedadeId));
+}
+
+// Imposto de Renda
+export async function getHistoricoImpostoRenda(produtorId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return await db.select().from(impostoRendaRural)
+    .where(eq(impostoRendaRural.produtorId, produtorId))
+    .orderBy((col) => sql`${col.ano} DESC`);
+}
+
+// Imagens de Satélite
+export async function getImagensSatelite(propriedadeId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return await db.select().from(imagensSatelite)
+    .where(eq(imagensSatelite.propriedadeId, propriedadeId))
+    .orderBy((col) => sql`${col.dataCaptura} DESC`);
+}
+
+// Alertas
+export async function getAlertasPropriedade(propriedadeId: number, status?: string) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return await db.select().from(alertasInconsistencia)
+    .where(eq(alertasInconsistencia.propriedadeId, propriedadeId))
+    .orderBy(alertasInconsistencia.dataDeteccao);
+}
+
+export async function getAllAlertas(status?: string, severidade?: string) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return await db.select().from(alertasInconsistencia)
+    .orderBy(alertasInconsistencia.dataDeteccao);
+}
