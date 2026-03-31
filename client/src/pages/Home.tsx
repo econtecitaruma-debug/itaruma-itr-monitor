@@ -250,6 +250,20 @@ export default function Home() {
             </CardContent>
           </Card>
 
+          <Card className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => setLocation("/busca-dados-reais")}>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Search className="h-5 w-5 text-purple-600" />
+                Busca de Dados Reais
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-slate-600">
+                Consulte propriedades rurais em bases de dados públicas (INCRA, Receita Federal, SICAR)
+              </p>
+            </CardContent>
+          </Card>
+
           <Card className="hover:shadow-lg transition-shadow">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
