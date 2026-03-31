@@ -99,7 +99,7 @@ export default function BuscaDadosReais() {
                       </span>
                     </div>
 
-                    {buscaCpf.data.map((prop, idx) => (
+                    {buscaCpf.data.map((prop: any, idx: number) => (
                       <Card key={idx} className="border-l-4 border-l-blue-500">
                         <CardContent className="pt-6">
                           <div className="grid grid-cols-2 gap-4">
@@ -208,7 +208,7 @@ export default function BuscaDadosReais() {
                       </span>
                     </div>
 
-                    {buscaNome.data.map((prop, idx) => (
+                    {buscaNome.data.map((prop: any, idx: number) => (
                       <Card key={idx} className="border-l-4 border-l-green-500">
                         <CardContent className="pt-6">
                           <div className="grid grid-cols-2 gap-4">

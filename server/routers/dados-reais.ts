@@ -1,10 +1,10 @@
 import { router, publicProcedure } from "../_core/trpc";
 import { z } from "zod";
 import {
-  buscarPorCpfCnpj,
-  buscarPorNomeProdutor,
   buscarPropriedadesIntegrado,
-} from "../integracao-dados-reais";
+  buscarVtnMunicipio,
+  buscarImagensSatelite as obterImagensSateliteAPI,
+} from "../integracao-apis-reais";
 
 export const dadosReaisRouter = router({
   /**
@@ -13,7 +13,7 @@ export const dadosReaisRouter = router({
   buscarPorCpf: publicProcedure
     .input(z.object({ cpfCnpj: z.string().min(11) }))
     .query(async ({ input }) => {
-      return await buscarPorCpfCnpj(input.cpfCnpj);
+      return await buscarPropriedadesIntegrado(input.cpfCnpj, undefined, "Itarumã");
     }),
 
   /**
@@ -22,7 +22,7 @@ export const dadosReaisRouter = router({
   buscarPorNome: publicProcedure
     .input(z.object({ nome: z.string().min(3), municipio: z.string().optional() }))
     .query(async ({ input }) => {
-      return await buscarPorNomeProdutor(input.nome, input.municipio || "Itarumã");
+      return await buscarPropriedadesIntegrado(undefined, input.nome, input.municipio || "Itarumã");
     }),
 
   /**
@@ -41,6 +41,33 @@ export const dadosReaisRouter = router({
         input.cpfCnpj,
         input.nome,
         input.municipio || "Itarumã"
+      );
+    }),
+  /**
+   * Buscar VTN por município
+   */
+  buscarVtn: publicProcedure
+    .input(z.object({ municipio: z.string().optional(), ano: z.number().optional() }))
+    .query(async ({ input }) => {
+      return await buscarVtnMunicipio(input.municipio || "Itarumã", input.ano || new Date().getFullYear());
+    }),
+
+  /**
+   * Buscar imagens satélite
+   */
+  obterImagensSatelite: publicProcedure
+    .input(z.object({
+      latitude: z.number(),
+      longitude: z.number(),
+      dataInicio: z.date(),
+      dataFim: z.date(),
+    }))
+    .query(async ({ input }) => {
+      return await obterImagensSateliteAPI(
+        input.latitude,
+        input.longitude,
+        input.dataInicio,
+        input.dataFim
       );
     }),
 });
