@@ -1,0 +1,8 @@
+{
+  "query": "SELECT ano, vtn, area_declarada, aliquota, valor_itr FROM registros_itr WHERE propriedade_id = 3 ORDER BY ano DESC;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user fUFFm3uUKThKnjJ.e91cc362ac89 --database oKw4B5zLJDhkSTRGQZEno3 --execute SELECT ano, vtn, area_declarada, aliquota, valor_itr FROM registros_itr WHERE propriedade_id = 3 ORDER BY ano DESC;",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1054 (42S22) at line 1: Unknown column 'propriedade_id' in 'where clause'"
+  ]
+}

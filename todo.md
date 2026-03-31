@@ -111,3 +111,12 @@
 - [ ] Implementar exportação de relatórios em PDF
 - [ ] Sistema de notificações por email
 - [ ] Integração com Earth Engine API para análise de satélite
+
+
+## Busca Automática - Dados Reais
+- [ ] Implementar busca automática ao carregar página Home
+- [ ] Consumir dados reais do banco de dados (produtores, propriedades, alertas)
+- [ ] Exibir histórico de 2020 a 2025
+- [ ] Atualizar ProdutorDetalhes para consumir dados reais
+- [ ] Atualizar PropriedadeDetalhes para consumir dados reais
+- [ ] Testar busca automática com dados reais

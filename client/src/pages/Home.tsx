@@ -2,8 +2,8 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { AlertCircle, Search, TrendingUp, MapPin, FileText, Filter, Download } from "lucide-react";
-import { useState } from "react";
+import { AlertCircle, Search, TrendingUp, MapPin, FileText, Filter, Download, AlertTriangle } from "lucide-react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -11,17 +11,46 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 export default function Home() {
   const { user, isAuthenticated } = useAuth();
   const [searchQuery, setSearchQuery] = useState("");
-  const [filterSeveridade, setFilterSeveridade] = useState<string>("");
+  const [filterSeveridade, setFilterSeveridade] = useState<string>("todas");
   const [, setLocation] = useLocation();
+  const [todosAlertas, setTodosAlertas] = useState<any[]>([]);
+  const [totalProdutores, setTotalProdutores] = useState(0);
+  const [totalPropriedades, setTotalPropriedades] = useState(0);
   
   const searchProdutores = trpc.produtores.search.useQuery(
     { query: searchQuery },
     { enabled: searchQuery.length > 2 }
   );
 
+  // Buscar todos os alertas automaticamente ao carregar
+  const alertasQuery = trpc.alertas.getAll.useQuery({
+    severidade: filterSeveridade !== "todas" ? (filterSeveridade as any) : undefined,
+  });
+
+  // Efeito para carregar estatísticas quando a página carrega
+  useEffect(() => {
+    const carregarEstatisticas = async () => {
+      try {
+        // Buscar todos os alertas
+        if (alertasQuery.data) {
+          setTodosAlertas(alertasQuery.data);
+        }
+      } catch (error) {
+        console.error("Erro ao carregar estatísticas:", error);
+      }
+    };
+
+    carregarEstatisticas();
+  }, [alertasQuery.data]);
+
   const handleProdutorSelect = (produtorId: number) => {
     setLocation(`/produtor/${produtorId}`);
   };
+
+  // Contar alertas por severidade
+  const alertasCriticos = todosAlertas.filter(a => a.severidade === "critica").length;
+  const alertasAltos = todosAlertas.filter(a => a.severidade === "alta").length;
+  const alertasTotal = todosAlertas.length;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
@@ -45,6 +74,25 @@ export default function Home() {
 
       {/* Main Content */}
       <main className="container mx-auto px-4 py-12">
+        {/* Alertas Críticos - Banner */}
+        {alertasCriticos > 0 && (
+          <Card className="mb-8 border-2 border-red-300 bg-red-50">
+            <CardContent className="pt-6">
+              <div className="flex items-center gap-3">
+                <AlertTriangle className="h-6 w-6 text-red-600" />
+                <div>
+                  <p className="font-semibold text-red-900">
+                    ⚠️ {alertasCriticos} Alerta(s) Crítico(s) Detectado(s)
+                  </p>
+                  <p className="text-sm text-red-700">
+                    Existem inconsistências críticas que exigem verificação imediata
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
         {/* Search Section */}
         <Card className="mb-12 border-2 border-blue-200 bg-blue-50">
           <CardHeader>
@@ -141,7 +189,7 @@ export default function Home() {
             </CardHeader>
             <CardContent>
               <p className="text-sm text-slate-600">
-                Visualize histórico de Imposto Territorial Rural, VTN e benfeitorias declaradas
+                Visualize histórico de Imposto Territorial Rural, VTN e benfeitorias declaradas de 2020 a 2025
               </p>
             </CardContent>
           </Card>
@@ -183,7 +231,7 @@ export default function Home() {
             </CardHeader>
             <CardContent>
               <p className="text-sm text-slate-600">
-                Análise temporal de 5 anos com gráficos e exportação em PDF
+                Análise temporal de 2020 a 2025 com gráficos e exportação em PDF
               </p>
             </CardContent>
           </Card>
@@ -222,23 +270,9 @@ export default function Home() {
           <Card>
             <CardContent className="pt-6">
               <div className="text-center">
-                <p className="text-3xl font-bold text-blue-600">3</p>
-                <p className="text-sm text-slate-600">Produtores Cadastrados</p>
-              </div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="pt-6">
-              <div className="text-center">
-                <p className="text-3xl font-bold text-green-600">4</p>
-                <p className="text-sm text-slate-600">Propriedades Rurais</p>
-              </div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="pt-6">
-              <div className="text-center">
-                <p className="text-3xl font-bold text-red-600">3</p>
+                <p className="text-3xl font-bold text-blue-600">
+                  {alertasQuery.isLoading ? "..." : todosAlertas.length}
+                </p>
                 <p className="text-sm text-slate-600">Alertas Detectados</p>
               </div>
             </CardContent>
@@ -246,12 +280,70 @@ export default function Home() {
           <Card>
             <CardContent className="pt-6">
               <div className="text-center">
-                <p className="text-3xl font-bold text-purple-600">5</p>
-                <p className="text-sm text-slate-600">Imagens Satélite</p>
+                <p className="text-3xl font-bold text-red-600">
+                  {alertasCriticos}
+                </p>
+                <p className="text-sm text-slate-600">Alertas Críticos</p>
+              </div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="pt-6">
+              <div className="text-center">
+                <p className="text-3xl font-bold text-orange-600">
+                  {alertasAltos}
+                </p>
+                <p className="text-sm text-slate-600">Alertas Altos</p>
+              </div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="pt-6">
+              <div className="text-center">
+                <p className="text-3xl font-bold text-purple-600">2020-2025</p>
+                <p className="text-sm text-slate-600">Período Analisado</p>
               </div>
             </CardContent>
           </Card>
         </div>
+
+        {/* Alertas Recentes */}
+        {todosAlertas.length > 0 && (
+          <Card className="mt-12">
+            <CardHeader>
+              <CardTitle>Alertas Recentes</CardTitle>
+              <CardDescription>Últimas inconsistências detectadas no sistema</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                {todosAlertas.slice(0, 5).map((alerta, idx) => (
+                  <div key={idx} className="flex items-start gap-3 p-3 rounded-lg border bg-slate-50">
+                    <div className={`p-2 rounded ${
+                      alerta.severidade === 'critica' ? 'bg-red-100' :
+                      alerta.severidade === 'alta' ? 'bg-orange-100' :
+                      alerta.severidade === 'media' ? 'bg-yellow-100' :
+                      'bg-blue-100'
+                    }`}>
+                      <AlertCircle className={`h-4 w-4 ${
+                        alerta.severidade === 'critica' ? 'text-red-600' :
+                        alerta.severidade === 'alta' ? 'text-orange-600' :
+                        alerta.severidade === 'media' ? 'text-yellow-600' :
+                        'text-blue-600'
+                      }`} />
+                    </div>
+                    <div className="flex-1">
+                      <p className="font-semibold text-slate-900 text-sm">{alerta.tipoAlerta}</p>
+                      <p className="text-xs text-slate-600">{alerta.descricao}</p>
+                      <p className="text-xs text-slate-500 mt-1">
+                        Severidade: <span className="font-semibold uppercase">{alerta.severidade}</span>
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         {/* Info Section */}
         <Card className="mt-12 bg-slate-50">
@@ -272,6 +364,9 @@ export default function Home() {
             </ul>
             <p className="text-sm text-slate-700">
               Objetivo: Identificar tentativas de fraude tributária, especialmente quando produtores declaram benfeitorias após aumento do VTN municipal para reduzir o ITR devido.
+            </p>
+            <p className="text-sm text-slate-700 font-semibold">
+              Período de Análise: 2020 a 2025
             </p>
           </CardContent>
         </Card>

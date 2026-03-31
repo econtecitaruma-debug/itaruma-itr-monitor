@@ -5,13 +5,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { AlertCircle, ArrowLeft, TrendingUp, AlertTriangle } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { GraficosEvolucao } from "@/components/GraficosEvolucao";
 
 export default function PropriedadeDetalhes() {
   const [match, params] = useRoute("/propriedade/:id");
   const [, setLocation] = useLocation();
   const propriedadeId = params?.id ? parseInt(params.id) : null;
-  const [selectedAno, setSelectedAno] = useState(new Date().getFullYear());
+  const [selectedAno, setSelectedAno] = useState<number | null>(null);
 
   const propriedade = trpc.propriedades.getById.useQuery(
     { id: propriedadeId! },
@@ -22,6 +23,13 @@ export default function PropriedadeDetalhes() {
     { propriedadeId: propriedadeId! },
     { enabled: !!propriedadeId }
   );
+
+  // Definir ano padrão quando histórico carregar
+  useEffect(() => {
+    if (historicoItr.data && historicoItr.data.length > 0 && selectedAno === null) {
+      setSelectedAno(historicoItr.data[0].ano);
+    }
+  }, [historicoItr.data, selectedAno]);
 
   const benfeitorias = trpc.propriedades.getBenfeitorias.useQuery(
     { propriedadeId: propriedadeId! },
@@ -34,8 +42,8 @@ export default function PropriedadeDetalhes() {
   );
 
   const analise = trpc.analise.cruzarDados.useQuery(
-    { propriedadeId: propriedadeId!, ano: selectedAno },
-    { enabled: !!propriedadeId }
+    { propriedadeId: propriedadeId!, ano: selectedAno || new Date().getFullYear() },
+    { enabled: !!propriedadeId && selectedAno !== null }
   );
 
   const comparativo = trpc.analise.comparativoTemporal.useQuery(
@@ -166,9 +174,9 @@ export default function PropriedadeDetalhes() {
           <TabsContent value="itr" className="space-y-4">
             <div className="flex gap-2 mb-4">
               <select
-                value={selectedAno}
+                value={selectedAno?.toString() || ""}
                 onChange={(e) => setSelectedAno(parseInt(e.target.value))}
-                className="rounded border px-3 py-2"
+                className="rounded border border-slate-300 px-3 py-2"
               >
                 {historicoItr.data?.map((r) => (
                   <option key={r.ano} value={r.ano}>
@@ -285,8 +293,24 @@ export default function PropriedadeDetalhes() {
             )}
           </TabsContent>
 
-          {/* Tab: Comparativo Temporal */}
+               {/* Tab: Comparativo */}
           <TabsContent value="comparativo" className="space-y-4">
+            {comparativo.data && (
+              <GraficosEvolucao
+                dados={comparativo.data.map((r) => ({
+                  ano: r.ano,
+                  vtn: parseFloat(r.vtn.toString()),
+                  itr: parseFloat(r.valorItr.toString()),
+                  renda: parseFloat(r.valorItr.toString()), // Usando valorItr como proxy
+                  benfeitorias: parseFloat(r.benfeitorias.toString()),
+                }))}
+                propriedadeNome={propriedade.data?.nome || "Propriedade"}
+              />
+            )}
+          </TabsContent>
+
+          {/* Tab: Comparativo Antigo */}
+          <TabsContent value="comparativo-antigo" className="space-y-4">
             {comparativo.isLoading ? (
               <p>Carregando...</p>
             ) : comparativo.data && comparativo.data.length > 0 ? (
