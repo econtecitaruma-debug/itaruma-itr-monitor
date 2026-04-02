@@ -5,6 +5,7 @@ import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { z } from "zod";
 import { importacaoRouter } from "./routers/importacao";
 import { dadosReaisRouter } from "./routers/dados-reais";
+import { govbrRouter } from "./routers/govbr";
 import {
   searchProdutores,
   getProdutorById,
@@ -25,6 +26,7 @@ export const appRouter = router({
   system: systemRouter,
   importacao: importacaoRouter,
   dadosReais: dadosReaisRouter,
+  govbr: govbrRouter,
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {

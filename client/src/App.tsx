@@ -9,6 +9,7 @@ import AdminImportacao from "./pages/AdminImportacao";
 import ProdutorDetalhes from "./pages/ProdutorDetalhes";
 import PropriedadeDetalhes from "./pages/PropriedadeDetalhes";
 import BuscaDadosReais from "./pages/BuscaDadosReais";
+import LoginGovBR from "./pages/LoginGovBR";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -20,6 +21,7 @@ function Router() {
       <Route path={"/propriedade/:id"} component={PropriedadeDetalhes} />
       <Route path={"/admin/importacao"} component={AdminImportacao} />
       <Route path={"/busca-dados-reais"} component={BuscaDadosReais} />
+      <Route path={"/login-govbr"} component={LoginGovBR} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
