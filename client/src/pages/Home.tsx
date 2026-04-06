@@ -388,3 +388,5 @@ export default function Home() {
     </div>
   );
 }
+
+// Card será adicionado manualmente
