@@ -12,6 +12,7 @@ import { MapaAvancado } from "@/components/MapaAvancado";
 import { UploadPDFITR } from "@/components/UploadPDFITR";
 import { UploadPDFAvancado } from "@/components/UploadPDFAvancado";
 import { RelatorioInconsistencias } from "@/components/RelatorioInconsistencias";
+import { ComparadorPDFvsSistema } from "@/components/ComparadorPDFvsSistema";
 
 export default function PropriedadeDetalhes() {
   const [match, params] = useRoute("/propriedade/:id");
@@ -182,12 +183,13 @@ export default function PropriedadeDetalhes() {
 
         {/* Tabs */}
         <Tabs defaultValue="itr" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-6">
+          <TabsList className="grid w-full grid-cols-7">
             <TabsTrigger value="itr">ITR</TabsTrigger>
             <TabsTrigger value="benfeitorias">Benfeitorias</TabsTrigger>
             <TabsTrigger value="satelite">Satélite</TabsTrigger>
             <TabsTrigger value="mapa-avancado">Mapa Avançado</TabsTrigger>
             <TabsTrigger value="upload-pdf">Upload PDF</TabsTrigger>
+            <TabsTrigger value="comparar-pdf">Comparar PDF</TabsTrigger>
             <TabsTrigger value="comparativo">Comparativo</TabsTrigger>
           </TabsList>
 
@@ -344,6 +346,17 @@ export default function PropriedadeDetalhes() {
                 />
               </div>
             )}
+          </TabsContent>
+
+          {/* Tab: Comparar PDF */}
+          <TabsContent value="comparar-pdf" className="space-y-4">
+            <ComparadorPDFvsSistema
+              propriedadeId={propriedade.data.id}
+              ano={selectedAno || new Date().getFullYear()}
+              onComparacaoComplete={(resultado) => {
+                console.log("Comparação concluída:", resultado);
+              }}
+            />
           </TabsContent>
 
           {/* Tab: Comparativo */}
