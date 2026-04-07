@@ -1,4 +1,3 @@
-import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -6,12 +5,13 @@ import { AlertCircle, Search, TrendingUp, MapPin, FileText, Filter, Download, Al
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
+import { useAuth } from "@/_core/hooks/useAuth";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { BuscadorGovBr } from "@/components/BuscadorGovBr";
 import { BuscadorAvancado } from "@/components/BuscadorAvancado";
 
 export default function Home() {
-  const { user, isAuthenticated } = useAuth();
+  const { user } = useAuth();
   const [searchQuery, setSearchQuery] = useState("");
   const [filterSeveridade, setFilterSeveridade] = useState<string>("todas");
   const [, setLocation] = useLocation();
@@ -64,7 +64,7 @@ export default function Home() {
               <h1 className="text-3xl font-bold text-slate-900">Itarumã ITR Monitor</h1>
               <p className="text-slate-600">Sistema de Fiscalização Tributária Rural</p>
             </div>
-            {isAuthenticated && (
+            {user && (
               <div className="text-right">
                 <p className="text-sm text-slate-600">Bem-vindo,</p>
                 <p className="font-semibold text-slate-900">{user?.name}</p>
@@ -181,14 +181,14 @@ export default function Home() {
         </Card>
 
         {/* Buscador Avançado com Gov.br */}
-        {isAuthenticated && (
+        {user && (
           <div className="mb-12">
             <BuscadorAvancado />
           </div>
         )}
 
         {/* Buscador Gov.br Alternativo */}
-        {isAuthenticated && (
+        {user && (
           <BuscadorGovBr />
         )}
 

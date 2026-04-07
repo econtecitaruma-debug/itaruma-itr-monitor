@@ -9,6 +9,7 @@ import { pdfComparacaoRouter } from "./routers/pdf-comparacao";
 import { govBrOAuthRouter } from "./routers/gov-br-oauth";
 import { govBrSearchRouter } from "./routers/gov-br-search";
 import { govBrRealApisRouter } from "./routers/gov-br-real-apis";
+import { cafirRouter } from "./routers/cafir";
 
 import {
   searchProdutores,
@@ -34,6 +35,7 @@ export const appRouter = router({
   govBrOAuth: govBrOAuthRouter,
   govBrSearch: govBrSearchRouter,
   govBrRealApis: govBrRealApisRouter,
+  cafir: cafirRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),

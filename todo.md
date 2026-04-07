@@ -288,7 +288,7 @@
 - [x] Testar painel no navegador
 - [x] Rota /dashboard adicionada ao App.tsx
 
-## Aprimoramento Final e Testes - Em Progresso
+## Aprimoramento Final e Testes - FASE ENTREGA
 - [ ] Revisar todos os componentes para erros
 - [ ] Implementar testes unitários com Vitest
 - [ ] Executar testes e validar cobertura
@@ -296,3 +296,13 @@
 - [ ] Corrigir bugs encontrados
 - [ ] Validação final sem erros
 - [ ] Salvar checkpoint final
+
+## ENTREGA - SITE PRONTO PARA PRODUÇÃO
+- [ ] Implementar integração BigQuery CAFIR
+- [ ] Criar buscador de propriedades com dados reais
+- [ ] Implementar análise municipal
+- [ ] Criar testes E2E completos
+- [ ] Validar performance
+- [ ] Criar documentação de uso
+- [ ] Testar no navegador
+- [ ] Salvar checkpoint de entrega
