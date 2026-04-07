@@ -6,6 +6,7 @@ import { z } from "zod";
 import { importacaoRouter } from "./routers/importacao";
 import { dadosReaisRouter } from "./routers/dados-reais";
 import { pdfComparacaoRouter } from "./routers/pdf-comparacao";
+import { govBrOAuthRouter } from "./routers/gov-br-oauth";
 
 import {
   searchProdutores,
@@ -28,6 +29,7 @@ export const appRouter = router({
   importacao: importacaoRouter,
   dadosReais: dadosReaisRouter,
   pdfComparacao: pdfComparacaoRouter,
+  govBrOAuth: govBrOAuthRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),

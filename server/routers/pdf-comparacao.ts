@@ -6,6 +6,97 @@ import { eq } from "drizzle-orm";
 import { registrosItr } from "../../drizzle/schema";
 
 export const pdfComparacaoRouter = router({
+  // Comparação automática com dados da propriedade
+  compararAutomatico: protectedProcedure
+    .input(
+      z.object({
+        filePath: z.string().describe("Caminho do arquivo PDF no servidor"),
+        propriedadeId: z.number().describe("ID da propriedade para comparação"),
+        ano: z.number().optional().describe("Ano da declaração (opcional, usa mais recente se não informado)"),
+      })
+    )
+    .mutation(async ({ input }) => {
+      try {
+        // Extrair dados do PDF
+        const dadosPDF = await extrairDadosITRPDF(input.filePath);
+
+        // Buscar dados da propriedade no banco
+        const db = await getDb();
+        if (!db) {
+          throw new Error("Banco de dados não disponível");
+        }
+
+        // Se ano não foi informado, buscar o mais recente
+        let query = db
+          .select()
+          .from(registrosItr)
+          .where(eq(registrosItr.propriedadeId, input.propriedadeId));
+
+        if (input.ano) {
+          query = db
+            .select()
+            .from(registrosItr)
+            .where(
+              eq(registrosItr.propriedadeId, input.propriedadeId)
+            );
+        }
+
+        const registros = await query.orderBy(registrosItr.ano);
+
+        if (registros.length === 0) {
+          return {
+            sucesso: false,
+            erro: "Nenhum registro de ITR encontrado para esta propriedade",
+            dadosPDF,
+          };
+        }
+
+        // Usar o ano especificado ou o mais recente
+        let registro = registros[registros.length - 1];
+        if (input.ano) {
+          const registroAno = registros.find(r => r.ano === input.ano);
+          if (registroAno) {
+            registro = registroAno;
+          }
+        }
+
+        // Comparar dados
+        const comparacao = compararDadosITR(dadosPDF, {
+          cpfCnpj: "00000000000000",
+          area: parseFloat(registro.areaTotalDeclarada),
+          vtn: parseFloat(registro.vtnHectare),
+          aliquota: parseFloat(registro.aliquota),
+          valorITR: parseFloat(registro.valorItrPago || "0"),
+          benfeitorias: 0,
+        });
+
+        // Score de risco já está calculado na comparação
+        const scoreRisco = comparacao.scoreRisco || 0;
+
+        return {
+          sucesso: true,
+          dadosPDF,
+          dadosSistema: {
+            ano: registro.ano,
+            vtn: parseFloat(registro.vtnHectare),
+            area: parseFloat(registro.areaTotalDeclarada),
+            aliquota: parseFloat(registro.aliquota),
+            valorITR: parseFloat(registro.valorItrPago || "0"),
+          },
+          comparacao,
+          scoreRisco,
+          conformidade: scoreRisco === 0,
+          alertas: comparacao.alertas || [],
+        };
+      } catch (error) {
+        console.error("[PDF] Erro ao processar comparação automática:", error);
+        return {
+          sucesso: false,
+          erro: `Erro ao processar PDF: ${error}`,
+        };
+      }
+    }),
+  // Comparação automática com dados da propriedade (NOVO)
   // Upload e extração de dados do PDF
   extrairDadosPDF: protectedProcedure
     .input(

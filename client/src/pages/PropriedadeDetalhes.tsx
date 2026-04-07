@@ -13,6 +13,7 @@ import { UploadPDFITR } from "@/components/UploadPDFITR";
 import { UploadPDFAvancado } from "@/components/UploadPDFAvancado";
 import { RelatorioInconsistencias } from "@/components/RelatorioInconsistencias";
 import { ComparadorPDFvsSistema } from "@/components/ComparadorPDFvsSistema";
+import { UploadPDFComparativoAutomatico } from "@/components/UploadPDFComparativoAutomatico";
 
 export default function PropriedadeDetalhes() {
   const [match, params] = useRoute("/propriedade/:id");
@@ -183,13 +184,14 @@ export default function PropriedadeDetalhes() {
 
         {/* Tabs */}
         <Tabs defaultValue="itr" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-7">
+          <TabsList className="grid w-full grid-cols-8">
             <TabsTrigger value="itr">ITR</TabsTrigger>
             <TabsTrigger value="benfeitorias">Benfeitorias</TabsTrigger>
             <TabsTrigger value="satelite">Satélite</TabsTrigger>
             <TabsTrigger value="mapa-avancado">Mapa Avançado</TabsTrigger>
             <TabsTrigger value="upload-pdf">Upload PDF</TabsTrigger>
             <TabsTrigger value="comparar-pdf">Comparar PDF</TabsTrigger>
+            <TabsTrigger value="comparativo-auto">Comparativo Auto</TabsTrigger>
             <TabsTrigger value="comparativo">Comparativo</TabsTrigger>
           </TabsList>
 
@@ -201,8 +203,8 @@ export default function PropriedadeDetalhes() {
                 onChange={(e) => setSelectedAno(parseInt(e.target.value))}
                 className="rounded border border-slate-300 px-3 py-2"
               >
-                {historicoItr.data?.map((r) => (
-                  <option key={r.ano} value={r.ano}>
+                {historicoItr.data?.map((r, idx) => (
+                  <option key={`historico-${r.ano}-${idx}`} value={r.ano}>
                     {r.ano}
                   </option>
                 ))}
@@ -393,8 +395,8 @@ export default function PropriedadeDetalhes() {
                     </tr>
                   </thead>
                   <tbody>
-                    {comparativo.data.map((d) => (
-                      <tr key={d.ano} className="border-b hover:bg-slate-50">
+                    {comparativo.data.map((d, idx) => (
+                      <tr key={`comparativo-${d.ano}-${idx}`} className="border-b hover:bg-slate-50">
                         <td className="py-2 px-4 font-semibold">{d.ano}</td>
                         <td className="py-2 px-4">
                           R$ {d.vtn.toLocaleString("pt-BR")}

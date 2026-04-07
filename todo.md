@@ -219,3 +219,45 @@
 - [x] Nova aba "Comparar PDF" integrada na página de detalhes
 - [x] Card "Dados Reais do Sistema" mostrando dados do banco
 - [x] Componente funcionando no navegador
+
+
+## Comparativo Automatico no Upload de PDF - Em Progresso
+- [ ] Criar procedure tRPC para comparacao automatica com dados da propriedade
+- [ ] Implementar upload com comparacao em tempo real
+- [ ] Integrar comparativo na consulta da propriedade
+- [ ] Exibir resultados automaticamente apos upload
+- [ ] Testar fluxo completo de upload e comparacao
+
+
+## Integração Gov.br OAuth e APIs de Consulta - Em Progresso
+- [ ] Implementar autenticação Gov.br OAuth
+- [ ] Criar componente de login Gov.br
+- [ ] Implementar página de callback OAuth
+- [ ] Integrar ECAC API (Receita Federal)
+- [ ] Integrar SNCR API (INCRA)
+- [ ] Integrar CCIR API
+- [ ] Integrar ITR API
+- [ ] Integrar CAR API
+- [ ] Integrar SICAR API
+- [ ] Criar dashboard consolidado de consultas
+- [ ] Testar com dados reais
+- [ ] Implementar tratamento de erros
+- [ ] Adicionar logging e monitoramento
+
+## Sistema de Log para Monitoramento de Erros - Em Progresso
+- [x] Criar sistema de log para monitorar chaves em listas (keyLogger.ts)
+- [x] Implementar hook customizado para validação de chaves (useKeyValidator.ts)
+- [x] Integrar logging no console e backend (key-logger router)
+- [ ] Criar dashboard de monitoramento de erros
+- [ ] Testar sistema de log
+- [x] Corrigir erro de chaves duplicadas em PropriedadeDetalhes.tsx
+
+
+## Aprimoramento Final e Testes - Em Progresso
+- [ ] Revisar todos os componentes para erros
+- [ ] Implementar testes unitários com Vitest
+- [ ] Executar testes e validar cobertura
+- [ ] Testar todas as funcionalidades no navegador
+- [ ] Corrigir bugs encontrados
+- [ ] Validação final sem erros
+- [ ] Salvar checkpoint final
