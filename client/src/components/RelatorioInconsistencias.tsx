@@ -1,7 +1,10 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { AlertTriangle, CheckCircle, TrendingDown, TrendingUp } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { AlertTriangle, CheckCircle, TrendingDown, TrendingUp, Download } from "lucide-react";
+import { exportarRelatorioPDF } from "@/lib/exportarPDF";
+import { useState } from "react";
 
 interface Inconsistencia {
   tipo: string;
@@ -23,6 +26,28 @@ export function RelatorioInconsistencias({
   dadosPDF,
   dadosSistema,
 }: RelatorioInconsistenciasProps) {
+  const [isExporting, setIsExporting] = useState(false);
+
+  const handleExportarPDF = async () => {
+    setIsExporting(true);
+    try {
+      const resultado = await exportarRelatorioPDF({
+        scoreRisco,
+        inconsistencias,
+        dadosPDF,
+        dadosSistema,
+      });
+
+      if (resultado.sucesso) {
+        // Toast de sucesso (você pode adicionar um toast aqui)
+        console.log("PDF exportado com sucesso:", resultado.nomeArquivo);
+      }
+    } catch (erro) {
+      console.error("Erro ao exportar PDF:", erro);
+    } finally {
+      setIsExporting(false);
+    }
+  };
   const getSeveridadeColor = (severidade: string) => {
     switch (severidade) {
       case "critica":
@@ -69,9 +94,21 @@ export function RelatorioInconsistencias({
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
             <span>Score de Risco Geral</span>
-            <Badge className={`text-lg px-4 py-2 ${risco.color} ${risco.bg}`}>
-              {risco.label}: {scoreRisco}%
-            </Badge>
+            <div className="flex items-center gap-3">
+              <Badge className={`text-lg px-4 py-2 ${risco.color} ${risco.bg}`}>
+                {risco.label}: {scoreRisco}%
+              </Badge>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={handleExportarPDF}
+                disabled={isExporting}
+                className="gap-2"
+              >
+                <Download className="h-4 w-4" />
+                {isExporting ? "Exportando..." : "Exportar PDF"}
+              </Button>
+            </div>
           </CardTitle>
           <CardDescription>
             Análise baseada em comparação entre dados do PDF e sistema

@@ -182,3 +182,12 @@
 - [x] Integração na página de detalhes da propriedade
 - [x] Componente RelatorioInconsistencias com análise completa
 - [x] Aba "Upload PDF" adicionada à página de detalhes
+
+
+## Exportação de Relatório em PDF - CONCLUÍDA
+- [x] Implementar função de geração de PDF com jsPDF
+- [x] Adicionar botão de exportação no componente RelatorioInconsistencias
+- [x] Incluir dados completos no PDF (score, inconsistências, comparação)
+- [x] Testar exportação com dados reais
+- [x] Integrar RelatorioInconsistencias na aba "Upload PDF"
+- [x] Botão "Exportar PDF" funcionando com ícone de download

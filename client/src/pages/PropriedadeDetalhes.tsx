@@ -334,6 +334,15 @@ export default function PropriedadeDetalhes() {
                 console.log("Análise concluída:", resultado);
               }}
             />
+            {analise.data && (
+              <div className="mt-8">
+                <h3 className="text-lg font-semibold mb-4">Relatório de Análise</h3>
+                <RelatorioInconsistencias
+                  inconsistencias={analise.data.inconsistencias as any}
+                  scoreRisco={analise.data.scoreRisco}
+                />
+              </div>
+            )}
           </TabsContent>
 
           {/* Tab: Comparativo */}
