@@ -7,6 +7,8 @@ import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { BuscadorGovBr } from "@/components/BuscadorGovBr";
+import { BuscadorAvancado } from "@/components/BuscadorAvancado";
 
 export default function Home() {
   const { user, isAuthenticated } = useAuth();
@@ -177,6 +179,18 @@ export default function Home() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Buscador Avançado com Gov.br */}
+        {isAuthenticated && (
+          <div className="mb-12">
+            <BuscadorAvancado />
+          </div>
+        )}
+
+        {/* Buscador Gov.br Alternativo */}
+        {isAuthenticated && (
+          <BuscadorGovBr />
+        )}
 
         {/* Features Grid */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

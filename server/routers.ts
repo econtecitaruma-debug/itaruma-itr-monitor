@@ -7,6 +7,8 @@ import { importacaoRouter } from "./routers/importacao";
 import { dadosReaisRouter } from "./routers/dados-reais";
 import { pdfComparacaoRouter } from "./routers/pdf-comparacao";
 import { govBrOAuthRouter } from "./routers/gov-br-oauth";
+import { govBrSearchRouter } from "./routers/gov-br-search";
+import { govBrRealApisRouter } from "./routers/gov-br-real-apis";
 
 import {
   searchProdutores,
@@ -30,6 +32,8 @@ export const appRouter = router({
   dadosReais: dadosReaisRouter,
   pdfComparacao: pdfComparacaoRouter,
   govBrOAuth: govBrOAuthRouter,
+  govBrSearch: govBrSearchRouter,
+  govBrRealApis: govBrRealApisRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),

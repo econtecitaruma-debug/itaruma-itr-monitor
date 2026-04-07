@@ -253,6 +253,29 @@
 - [x] Corrigir erro de chaves duplicadas em PropriedadeDetalhes.tsx
 
 
+## Integracao com APIs Reais Gov.br - Em Progresso
+- [x] Pesquisar endpoints reais das APIs Gov.br
+- [x] Documentar autenticacao com APIs Gov.br
+- [x] Criar router tRPC para integração com APIs reais
+- [ ] Integrar ECAC (Receita Federal) com dados reais
+- [ ] Integrar SNCR (INCRA) com dados reais
+- [ ] Integrar CAR com dados reais
+- [ ] Integrar SICAR com dados reais
+- [ ] Integrar ITR com dados reais
+- [ ] Criar testes automaticos com Vitest
+- [ ] Executar testes ate passar 100%
+- [ ] Testar no navegador com dados reais
+
+## Melhoria do Buscador com Gov.br - Em Progresso
+- [ ] Melhorar componente de buscador com multiplos tipos de busca
+- [ ] Adicionar busca por CPF/CNPJ
+- [ ] Adicionar busca por nome de produtor
+- [ ] Adicionar busca por matricula de propriedade
+- [ ] Integrar consulta Gov.br em tempo real
+- [ ] Exibir resultados de multiplas fontes (banco local + Gov.br)
+- [ ] Criar testes automaticos
+- [ ] Testar com dados reais
+
 ## Aprimoramento Final e Testes - Em Progresso
 - [ ] Revisar todos os componentes para erros
 - [ ] Implementar testes unitários com Vitest
