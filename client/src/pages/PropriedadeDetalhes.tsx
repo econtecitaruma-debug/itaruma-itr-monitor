@@ -7,6 +7,10 @@ import { Badge } from "@/components/ui/badge";
 import { AlertCircle, ArrowLeft, TrendingUp, AlertTriangle } from "lucide-react";
 import { useState, useEffect } from "react";
 import { GraficosEvolucao } from "@/components/GraficosEvolucao";
+import { MapaPropriedade } from "@/components/MapaPropriedade";
+import { MapaAvancado } from "@/components/MapaAvancado";
+import { UploadPDFITR } from "@/components/UploadPDFITR";
+import { RelatorioInconsistencias } from "@/components/RelatorioInconsistencias";
 
 export default function PropriedadeDetalhes() {
   const [match, params] = useRoute("/propriedade/:id");
@@ -95,6 +99,20 @@ export default function PropriedadeDetalhes() {
       </header>
 
       <main className="container mx-auto px-4 py-8">
+        {/* Mapa da Propriedade */}
+        <div className="mb-6">
+          <MapaPropriedade
+            nome={propriedade.data.nome}
+            latitude={propriedade.data.latitude || 0}
+            longitude={propriedade.data.longitude || 0}
+            areaTotalHectares={propriedade.data.areaTotalHectares}
+            municipio={propriedade.data.municipio}
+            estado={propriedade.data.estado}
+            scoreRisco={analise.data?.scoreRisco}
+            inconsistencias={analise.data?.inconsistencias}
+          />
+        </div>
+
         {/* Informações Gerais */}
         <Card className="mb-6">
           <CardHeader>
@@ -163,10 +181,12 @@ export default function PropriedadeDetalhes() {
 
         {/* Tabs */}
         <Tabs defaultValue="itr" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4">
+          <TabsList className="grid w-full grid-cols-6">
             <TabsTrigger value="itr">ITR</TabsTrigger>
             <TabsTrigger value="benfeitorias">Benfeitorias</TabsTrigger>
             <TabsTrigger value="satelite">Satélite</TabsTrigger>
+            <TabsTrigger value="mapa-avancado">Mapa Avançado</TabsTrigger>
+            <TabsTrigger value="upload-pdf">Upload PDF</TabsTrigger>
             <TabsTrigger value="comparativo">Comparativo</TabsTrigger>
           </TabsList>
 
@@ -293,7 +313,30 @@ export default function PropriedadeDetalhes() {
             )}
           </TabsContent>
 
-               {/* Tab: Comparativo */}
+          {/* Tab: Mapa Avançado */}
+          <TabsContent value="mapa-avancado" className="space-y-4">
+            <MapaAvancado
+              latitude={propriedade.data.latitude || 0}
+              longitude={propriedade.data.longitude || 0}
+              nome={propriedade.data.nome}
+              area={Number(propriedade.data.areaTotalHectares)}
+              municipio={propriedade.data.municipio}
+              estado={propriedade.data.estado}
+              scoreRisco={analise.data?.scoreRisco}
+            />
+          </TabsContent>
+
+          {/* Tab: Upload PDF */}
+          <TabsContent value="upload-pdf" className="space-y-4">
+            <UploadPDFITR
+              propriedadeId={propriedade.data.id}
+              onAnalysisComplete={(resultado) => {
+                console.log("Análise concluída:", resultado);
+              }}
+            />
+          </TabsContent>
+
+          {/* Tab: Comparativo */}
           <TabsContent value="comparativo" className="space-y-4">
             {comparativo.data && (
               <GraficosEvolucao

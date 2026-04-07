@@ -133,3 +133,52 @@
 - [x] Testar busca com dados reais de Itarumã
 - [x] Validar dados retornados das APIs
 - [x] Criar 18 testes para integração com APIs reais
+
+## Integração Google Maps - Em Progresso
+- [ ] Implementar componente de mapa interativo na página de detalhes da propriedade
+- [ ] Adicionar marcadores de propriedades no mapa
+- [ ] Integrar camada de satélite (Google Maps Satellite)
+- [ ] Adicionar visualização de limites cadastrais (polígonos)
+- [ ] Implementar geocodificação de endereços
+- [ ] Adicionar informações de popup ao clicar em propriedade
+- [ ] Testar integração no navegador
+- [ ] Validar com dados reais de Itarumã
+
+## Comparação de PDFs - CONCLUÍDA
+- [x] Implementar extração de dados de PDFs de ITR
+- [x] Criar API de comparação de dados PDF vs Sistema
+- [x] Implementar cálculo de score de risco
+- [x] Criar interface de upload de PDF
+- [x] Testar com arquivo real ITR2021-2025.pdf
+- [x] 6 testes passando para comparação de PDF
+
+## Upload e Análise de PDF de ITR - Em Progresso
+- [ ] Componente de upload de PDF de ITR com drag-and-drop
+- [ ] Integração com extração de dados do PDF
+- [ ] Comparação de inconsistências entre PDF e banco de dados
+- [ ] Exibição de relatório detalhado de inconsistências
+- [ ] Integração na página de detalhes da propriedade
+- [ ] Testes end-to-end
+
+## Integração Google Maps - CONCLUÍDA
+- [x] Implementar componente de mapa interativo na página de detalhes da propriedade
+- [x] Adicionar marcadores de propriedades no mapa
+- [x] Integrar camada de satélite (Google Maps Satellite)
+- [x] Adicionar visualização de limites cadastrais (polígonos)
+- [x] Implementar geocodificação de endereços
+- [x] Adicionar informações de popup ao clicar em propriedade
+- [x] Testar integração no navegador
+- [x] Validar com dados reais de Itarumã
+- [x] Criar componente MapaPropriedade com marcador interativo
+- [x] Criar componente MapaPropriedades para múltiplas propriedades
+- [x] Criar componente MapaAvancado com camadas e controles avançados
+- [x] Integrar 3 componentes de mapa na página de detalhes
+
+## Upload e Análise de PDF de ITR - CONCLUÍDA
+- [x] Componente de upload de PDF de ITR com drag-and-drop
+- [x] Integração com extração de dados do PDF
+- [x] Comparação de inconsistências entre PDF e banco de dados
+- [x] Exibição de relatório detalhado de inconsistências
+- [x] Integração na página de detalhes da propriedade
+- [x] Componente RelatorioInconsistencias com análise completa
+- [x] Aba "Upload PDF" adicionada à página de detalhes
