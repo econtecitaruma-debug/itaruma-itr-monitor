@@ -10,6 +10,7 @@ import ProdutorDetalhes from "./pages/ProdutorDetalhes";
 import PropriedadeDetalhes from "./pages/PropriedadeDetalhes";
 import BuscaDadosReais from "./pages/BuscaDadosReais";
 import ComparacaoITRPDF from "./pages/ComparacaoITRPDF";
+import Dashboard from "./pages/Dashboard";
 
 
 function Router() {
@@ -23,6 +24,7 @@ function Router() {
       <Route path={"/admin/importacao"} component={AdminImportacao} />
       <Route path={"/busca-dados-reais"} component={BuscaDadosReais} />
       <Route path={"/comparacao-itr-pdf"} component={ComparacaoITRPDF} />
+      <Route path={"/dashboard"} component={Dashboard} />
 
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}

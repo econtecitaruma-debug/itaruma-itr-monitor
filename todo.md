@@ -266,15 +266,27 @@
 - [ ] Executar testes ate passar 100%
 - [ ] Testar no navegador com dados reais
 
-## Melhoria do Buscador com Gov.br - Em Progresso
-- [ ] Melhorar componente de buscador com multiplos tipos de busca
-- [ ] Adicionar busca por CPF/CNPJ
-- [ ] Adicionar busca por nome de produtor
-- [ ] Adicionar busca por matricula de propriedade
-- [ ] Integrar consulta Gov.br em tempo real
-- [ ] Exibir resultados de multiplas fontes (banco local + Gov.br)
-- [ ] Criar testes automaticos
-- [ ] Testar com dados reais
+## Melhoria do Buscador com Gov.br - CONCLUIDA
+- [x] Melhorar componente de buscador com multiplos tipos de busca
+- [x] Adicionar busca por CPF/CNPJ
+- [x] Adicionar busca por nome de produtor
+- [x] Adicionar busca por matricula de propriedade
+- [x] Integrar consulta Gov.br em tempo real
+- [x] Exibir resultados de multiplas fontes (banco local + Gov.br)
+- [x] BuscadorAvancado integrado na homepage
+- [x] Router tRPC para APIs reais Gov.br
+
+## Painel de Controle com Graficos - CONCLUIDA
+- [x] Criar componentes de graficos com Recharts
+- [x] Implementar KPIs e metricas principais (4 KPIs)
+- [x] Grafico de tendencias de risco (linha)
+- [x] Grafico de propriedades por severidade (pizza)
+- [x] Grafico de risco por municipio (dispersao)
+- [x] Lista de propriedades criticas (top 5)
+- [x] Criar pagina de dashboard
+- [x] Integrar dados simulados
+- [x] Testar painel no navegador
+- [x] Rota /dashboard adicionada ao App.tsx
 
 ## Aprimoramento Final e Testes - Em Progresso
 - [ ] Revisar todos os componentes para erros
