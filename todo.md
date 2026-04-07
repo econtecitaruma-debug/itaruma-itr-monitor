@@ -191,3 +191,20 @@
 - [x] Testar exportação com dados reais
 - [x] Integrar RelatorioInconsistencias na aba "Upload PDF"
 - [x] Botão "Exportar PDF" funcionando com ícone de download
+
+
+## Resumo Executivo no PDF - Em Progresso
+- [ ] Adicionar seção de resumo executivo no topo do PDF
+- [ ] Incluir principais indicadores (score de risco, inconsistências, comparação)
+- [ ] Adicionar visualizações gráficas (barra de progresso, legenda de risco)
+- [ ] Testar com dados reais
+
+
+## Upload Avancado e Comparacao de Multiplos PDFs - CONCLUIDA
+- [x] Melhorar componente UploadPDFITR com suporte a multiplos arquivos
+- [x] Implementar comparacao automatica entre PDFs
+- [x] Adicionar deteccao de irregularidades (discrepancias de VTN, aliquota, area, etc)
+- [x] Criar relatorio comparativo com analise lado-a-lado
+- [x] Componente UploadPDFAvancado funcionando no navegador
+- [x] Drag-and-drop de multiplos PDFs
+- [x] Botoes "Analisar Todos" e "Comparar PDFs"

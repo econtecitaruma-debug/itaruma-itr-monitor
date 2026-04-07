@@ -78,6 +78,120 @@ export async function exportarRelatorioPDF(dados: DadosRelatorio) {
 
     yPosition = 40;
 
+    // Calcular scoreColor e scoreLabel antes de usar
+    const scoreColor =
+      dados.scoreRisco >= 75
+        ? [211, 47, 47] // Vermelho - Critico
+        : dados.scoreRisco >= 50
+          ? [251, 140, 0] // Laranja - Alto
+          : dados.scoreRisco >= 25
+            ? [253, 193, 5] // Amarelo - Medio
+            : [56, 142, 60]; // Verde - Baixo
+
+    const scoreLabel =
+      dados.scoreRisco >= 75
+        ? "CRITICO"
+        : dados.scoreRisco >= 50
+          ? "ALTO"
+          : dados.scoreRisco >= 25
+            ? "MEDIO"
+            : "BAIXO";
+
+    // ===== RESUMO EXECUTIVO =====
+    verificarPagina(80);
+    
+    // Fundo do resumo executivo
+    doc.setFillColor(240, 248, 255); // Azul claro
+    doc.rect(margin - 2, yPosition - 2, contentWidth + 4, 75, "F");
+    
+    // Borda do resumo
+    doc.setDrawColor(25, 118, 210);
+    doc.setLineWidth(1);
+    doc.rect(margin - 2, yPosition - 2, contentWidth + 4, 75);
+    
+    addText("RESUMO EXECUTIVO", 13, "bold", [25, 118, 210]);
+    
+    // Linha de separação
+    doc.setDrawColor(200, 200, 200);
+    doc.line(margin, yPosition + 2, pageWidth - margin, yPosition + 2);
+    yPosition += 5;
+    
+    // Grid de indicadores (2 colunas)
+    const indicadorX1 = margin + 5;
+    const indicadorX2 = margin + contentWidth / 2 + 5;
+    const indicadorWidth = contentWidth / 2 - 15;
+    let indicadorY = yPosition;
+    
+    // Indicador 1: Score de Risco
+    doc.setFillColor(scoreColor[0], scoreColor[1], scoreColor[2]);
+    doc.rect(indicadorX1, indicadorY, 30, 15, "F");
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(18);
+    doc.setFont(undefined as any, "bold");
+    doc.text(`${dados.scoreRisco}%`, indicadorX1 + 15, indicadorY + 10 as number, { align: "center" } as any);
+    
+    doc.setTextColor(0, 0, 0);
+    doc.setFontSize(9);
+    doc.setFont(undefined as any, "normal");
+    doc.text(`Nível: ${scoreLabel}`, indicadorX1 + 35, indicadorY + 6 as number);
+    doc.text(`Risco: ${scoreLabel}`, indicadorX1 + 35, indicadorY + 12 as number);
+    
+    // Indicador 2: Total de Inconsistências
+    const totalInconsistencias = dados.inconsistencias.length;
+    const criticas = dados.inconsistencias.filter(i => i.severidade === "critica").length;
+    const altas = dados.inconsistencias.filter(i => i.severidade === "alta").length;
+    
+    doc.setFillColor(251, 140, 0);
+    doc.rect(indicadorX2, indicadorY, 30, 15, "F");
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(18);
+    doc.setFont(undefined as any, "bold");
+    doc.text(`${totalInconsistencias}`, indicadorX2 + 15, indicadorY + 10 as number, { align: "center" } as any);
+    
+    doc.setTextColor(0, 0, 0);
+    doc.setFontSize(9);
+    doc.setFont(undefined as any, "normal");
+    doc.text("Inconsistências", indicadorX2 + 35, indicadorY + 6 as number);
+    doc.text(`Críticas: ${criticas} | Altas: ${altas}`, indicadorX2 + 35, indicadorY + 12 as number);
+    
+    indicadorY += 20;
+    
+    // Indicador 3: Status da Análise
+    const statusAnalise = totalInconsistencias === 0 ? "✓ Conforme" : "⚠ Requer Atenção";
+    const statusColor = totalInconsistencias === 0 ? [56, 142, 60] : [211, 47, 47];
+    
+    doc.setFillColor(statusColor[0], statusColor[1], statusColor[2]);
+    doc.rect(indicadorX1, indicadorY, 30, 15, "F");
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(16);
+    doc.setFont(undefined as any, "bold");
+    doc.text(statusAnalise.charAt(0), indicadorX1 + 15, indicadorY + 10 as number, { align: "center" } as any);
+    
+    doc.setTextColor(0, 0, 0);
+    doc.setFontSize(9);
+    doc.setFont(undefined as any, "normal");
+    doc.text("Status da", indicadorX1 + 35, indicadorY + 6 as number);
+    doc.text("Análise", indicadorX1 + 35, indicadorY + 12 as number);
+    
+    // Indicador 4: Data da Análise
+    const dataAnalise = dados.dataAnalise ? new Date(dados.dataAnalise).toLocaleDateString("pt-BR") : new Date().toLocaleDateString("pt-BR");
+    
+    doc.setFillColor(100, 150, 200);
+    doc.rect(indicadorX2, indicadorY, 30, 15, "F");
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(10);
+    doc.setFont(undefined as any, "bold");
+    doc.text(dataAnalise, indicadorX2 + 15, indicadorY + 10 as number, { align: "center" } as any);
+    
+    doc.setTextColor(0, 0, 0);
+    doc.setFontSize(9);
+    doc.setFont(undefined as any, "normal");
+    doc.text("Data da", indicadorX2 + 35, indicadorY + 6 as number);
+    doc.text("Análise", indicadorX2 + 35, indicadorY + 12 as number);
+    
+    yPosition += 40;
+    yPosition += 10; // Espaço após resumo
+
     // ===== INFORMAÇÕES DA PROPRIEDADE =====
     if (dados.propriedade) {
       verificarPagina(30);
@@ -99,24 +213,7 @@ export async function exportarRelatorioPDF(dados: DadosRelatorio) {
     // ===== SCORE DE RISCO =====
     verificarPagina(25);
     addText("SCORE DE RISCO", 14, "bold", [25, 118, 210]);
-
-    const scoreColor =
-      dados.scoreRisco >= 75
-        ? [211, 47, 47] // Vermelho - Crítico
-        : dados.scoreRisco >= 50
-          ? [251, 140, 0] // Laranja - Alto
-          : dados.scoreRisco >= 25
-            ? [253, 193, 5] // Amarelo - Médio
-            : [56, 142, 60]; // Verde - Baixo
-
-    const scoreLabel =
-      dados.scoreRisco >= 75
-        ? "CRÍTICO"
-        : dados.scoreRisco >= 50
-          ? "ALTO"
-          : dados.scoreRisco >= 25
-            ? "MÉDIO"
-            : "BAIXO";
+    // scoreColor e scoreLabel já foram definidos no resumo executivo
 
     doc.setFillColor(scoreColor[0], scoreColor[1], scoreColor[2]);
     doc.rect(margin, yPosition, 50, 15, "F");

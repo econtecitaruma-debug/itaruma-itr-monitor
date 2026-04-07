@@ -10,6 +10,7 @@ import { GraficosEvolucao } from "@/components/GraficosEvolucao";
 import { MapaPropriedade } from "@/components/MapaPropriedade";
 import { MapaAvancado } from "@/components/MapaAvancado";
 import { UploadPDFITR } from "@/components/UploadPDFITR";
+import { UploadPDFAvancado } from "@/components/UploadPDFAvancado";
 import { RelatorioInconsistencias } from "@/components/RelatorioInconsistencias";
 
 export default function PropriedadeDetalhes() {
@@ -328,7 +329,7 @@ export default function PropriedadeDetalhes() {
 
           {/* Tab: Upload PDF */}
           <TabsContent value="upload-pdf" className="space-y-4">
-            <UploadPDFITR
+            <UploadPDFAvancado
               propriedadeId={propriedade.data.id}
               onAnalysisComplete={(resultado) => {
                 console.log("Análise concluída:", resultado);
