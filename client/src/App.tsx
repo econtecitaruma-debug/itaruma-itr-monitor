@@ -11,6 +11,7 @@ import PropriedadeDetalhes from "./pages/PropriedadeDetalhes";
 import BuscaDadosReais from "./pages/BuscaDadosReais";
 import ComparacaoITRPDF from "./pages/ComparacaoITRPDF";
 import Dashboard from "./pages/Dashboard";
+import TesteSNCR from "./pages/TesteSNCR";
 
 
 function Router() {
@@ -25,6 +26,7 @@ function Router() {
       <Route path={"/busca-dados-reais"} component={BuscaDadosReais} />
       <Route path={"/comparacao-itr-pdf"} component={ComparacaoITRPDF} />
       <Route path={"/dashboard"} component={Dashboard} />
+      <Route path={"/teste-sncr"} component={TesteSNCR} />
 
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}

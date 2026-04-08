@@ -10,6 +10,7 @@ import { govBrOAuthRouter } from "./routers/gov-br-oauth";
 import { govBrSearchRouter } from "./routers/gov-br-search";
 import { govBrRealApisRouter } from "./routers/gov-br-real-apis";
 import { cafirRouter } from "./routers/cafir";
+import { sncrRealRouter } from "./routers/sncr-real";
 
 import {
   searchProdutores,
@@ -36,6 +37,7 @@ export const appRouter = router({
   govBrSearch: govBrSearchRouter,
   govBrRealApis: govBrRealApisRouter,
   cafir: cafirRouter,
+  sncrReal: sncrRealRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
