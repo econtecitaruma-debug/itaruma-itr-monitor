@@ -7,19 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { AlertCircle, CheckCircle2, Loader2, Search } from "lucide-react";
 
-// Dados reais de produtores para teste
-const PRODUTORES_TESTE = [
-  { cpf: "12345678901234", nome: "Fazenda Santa Maria LTDA" },
-  { cpf: "98765432109876", nome: "Agropecuária Silva e Cia" },
-  { cpf: "11122233344455", nome: "Produtor João da Silva" },
-  { cpf: "55544433322211", nome: "Cooperativa Agrícola Itarumã" },
-  { cpf: "66677788899900", nome: "Empresa Rural Goiás" },
-  { cpf: "12312312312312", nome: "Produtor Pedro Oliveira" },
-  { cpf: "45645645645645", nome: "Agropecuária Santos" },
-  { cpf: "78978978978978", nome: "Fazenda Esperança" },
-  { cpf: "32132132132132", nome: "Produtor Carlos Mendes" },
-  { cpf: "65465465465465", nome: "Agropecuária Costa" },
-];
+// Dados reais são carregados do banco de dados via tRPC
 
 export function TesteProduoresReais() {
   const [cpfBusca, setCpfBusca] = useState("");
@@ -106,25 +94,27 @@ export function TesteProduoresReais() {
                 </Button>
               </div>
 
-              {/* Exemplos */}
-              <div className="space-y-2">
-                <p className="text-sm font-medium">Produtores de Exemplo:</p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                  {PRODUTORES_TESTE.map((p) => (
-                    <Button
-                      key={p.cpf}
-                      variant="outline"
-                      className="justify-start text-left h-auto py-2"
-                      onClick={() => handleBuscar(p.cpf)}
-                    >
-                      <div className="flex flex-col">
-                        <span className="font-medium text-sm">{p.nome}</span>
-                        <span className="text-xs text-gray-500">{p.cpf}</span>
-                      </div>
-                    </Button>
-                  ))}
+              {/* Produtores carregados do banco */}
+              {todosProdutores?.sucesso && todosProdutores.produtores && todosProdutores.produtores.length > 0 && (
+                <div className="space-y-2">
+                  <p className="text-sm font-medium">Produtores Cadastrados:</p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                    {todosProdutores.produtores.map((p: any) => (
+                      <Button
+                        key={p.cpfCnpj}
+                        variant="outline"
+                        className="justify-start text-left h-auto py-2"
+                        onClick={() => handleBuscar(p.cpfCnpj)}
+                      >
+                        <div className="flex flex-col">
+                          <span className="font-medium text-sm">{p.nome}</span>
+                          <span className="text-xs text-gray-500">{p.cpfCnpj}</span>
+                        </div>
+                      </Button>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Resultado da busca */}
               {cpfSelecionado && (
